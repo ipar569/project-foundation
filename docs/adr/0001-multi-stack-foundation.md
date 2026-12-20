@@ -38,5 +38,5 @@ Playbooks kept: .NET, Node/TypeScript, Python, Next.js, React + Vite, Astro,
 Flutter, Supabase, Firebase, and databases (PostgreSQL default, SQL Server for
 Microsoft environments). Go, Java/Spring, Angular, Vue/Svelte, React Native,
 desktop and PocketBase/Appwrite were removed to keep the foundation
-maintainable; they remain in git history (commit 695972b) and can be restored
+maintainable; they remain in git history (commit f85cf1f) and can be restored
 with an ADR when a project needs one.
