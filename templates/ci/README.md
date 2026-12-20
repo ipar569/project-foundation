@@ -9,8 +9,6 @@ Before relying on them in a commercial repo, pin each action to a full commit SH
 | File | Stack |
 |---|---|
 | dotnet.yml | .NET |
-| node.yml | Node/TypeScript backends and all JS frontends (Next.js, Vite, Astro, Angular, Nuxt, SvelteKit) |
+| node.yml | Node/TypeScript backends and all JS frontends (Next.js, Vite, Astro) |
 | python.yml | Python with uv |
-| go.yml | Go |
-| java.yml | Java/Kotlin with Gradle |
 | flutter.yml | Flutter |

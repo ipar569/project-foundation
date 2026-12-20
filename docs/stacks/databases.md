@@ -7,15 +7,28 @@
 | **PostgreSQL** (default) | Any relational data; reporting; geo (PostGIS); full-text search; JSON columns | Supabase, Neon (scales to zero), Azure free-tier credits | Supabase Pro, Neon paid, Azure Database for PostgreSQL, AWS RDS/Aurora, Google Cloud SQL |
 | **SQLite** | On-device apps, single-server apps, small sites, tests | Turso, Cloudflare D1 (with Workers), a file on a free VM | Turso paid, D1 paid |
 | **SQL Server** | Client/employer already uses it; heavy .NET shops | Azure SQL Database free offer; SQL Server Express/Developer locally | Azure SQL, SQL Server licensed |
-| **MySQL / MariaDB** | Existing PHP/WordPress/Laravel ecosystems | limited free options | PlanetScale, AWS RDS, Azure |
-| **MongoDB** | Truly document-shaped data with varying structure | MongoDB Atlas free cluster (small; idle clusters may be removed) | Atlas paid |
-| **Firestore** | Mobile/web realtime sync, offline clients | Firebase Spark/Blaze free quotas | Blaze |
-| **Redis-compatible** | Cache, rate limiting, sessions, queues | Upstash free | Upstash, Azure Cache, Valkey self-hosted |
-| **Vector search** | AI similarity search | pgvector in Postgres (Supabase, Neon) | same, or a dedicated vector DB at scale |
+| **Firestore** | Only with Firebase: realtime sync, offline clients | Firebase Spark/Blaze free quotas | Blaze |
+| **Redis-compatible** | Cache, rate limiting, sessions | Upstash free | Upstash, Azure Cache |
 
-**Rule:** start with Postgres unless a row above clearly fits better. It covers
-relational, JSON, search, geo and vectors, and every cloud hosts it, so you can
-move providers.
+**Rule:** start with relational SQL, and with Postgres unless SQL Server is
+clearly the better fit. Postgres covers relational, JSON, search, geo (PostGIS)
+and vectors (pgvector), and every cloud hosts it, so you can move providers.
+
+## PostgreSQL or SQL Server?
+
+Both are full relational SQL databases; EF Core, Dapper and migrations work
+the same way with either.
+
+| | PostgreSQL | SQL Server |
+|---|---|---|
+| Licence | Free and open source, any use | Express (free, size-limited) and Developer (free, non-production); production needs a paid licence or Azure SQL |
+| Free hosting | Supabase, Neon, any Docker host | Azure SQL Database free offer (10 small DBs per subscription) |
+| Paid hosting | Every cloud; cheapest options | Azure SQL, AWS RDS; usually more expensive |
+| Strengths | Extensions (PostGIS, pgvector, full-text), BaaS options (Supabase) | Microsoft tooling (SSMS, SSIS, SSRS, Power BI), familiar in enterprise .NET teams |
+| Choose when | Default for new projects | The client or employer runs it, or you want practice for Microsoft-shop jobs |
+
+Avoid by default (use only with a reason and an ADR): MySQL/MariaDB (PHP
+ecosystems), MongoDB (truly schemaless data).
 
 ## Local
 
@@ -30,8 +43,6 @@ move providers.
 | .NET | EF Core migrations (bundles in CI) |
 | Node | Drizzle Kit or Prisma Migrate |
 | Python | Alembic, Django migrations |
-| Go | goose, golang-migrate |
-| Java | Flyway, Liquibase |
 | Supabase | `supabase migration` (plain SQL) |
 | Flutter (local) | Drift schema versions |
 

@@ -31,3 +31,12 @@ a "last checked" date.
 - Playbooks need occasional review when frameworks change; the catalogue needs
   re-checking before relying on a limit.
 - A full working starter can be added later for a stack used repeatedly.
+
+## Update 2026-12-20: trimmed to a core set
+
+Playbooks kept: .NET, Node/TypeScript, Python, Next.js, React + Vite, Astro,
+Flutter, Supabase, Firebase, and databases (PostgreSQL default, SQL Server for
+Microsoft environments). Go, Java/Spring, Angular, Vue/Svelte, React Native,
+desktop and PocketBase/Appwrite were removed to keep the foundation
+maintainable; they remain in git history (commit 695972b) and can be restored
+with an ADR when a project needs one.

@@ -3,7 +3,7 @@
 ## When to use
 
 - Apps behind a login: dashboards, admin panels, internal tools.
-- A frontend for a separate API (.NET, Spring, FastAPI, Go) or a BaaS.
+- A frontend for a separate API (.NET, FastAPI) or a BaaS.
 - Avoid for: pages that must rank in search engines (use Next.js or Astro).
 
 ## Core tools

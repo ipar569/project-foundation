@@ -4,7 +4,7 @@
 
 - One language across frontend and backend; shared types and Zod schemas.
 - Small to medium APIs, webhooks, integrations, serverless and edge functions.
-- Avoid for: CPU-heavy processing; very large domain models (consider .NET or Spring).
+- Avoid for: CPU-heavy processing; very large domain models (consider .NET).
 
 ## Core tools
 
@@ -13,7 +13,7 @@
 | Runtime | Node.js **LTS** (even-numbered), pinned in `.nvmrc` | Bun and Deno are fine for experiments; Node for commercial |
 | Package manager | pnpm | fast, strict, good monorepo support |
 | Framework (small/edge) | **Hono** | runs on Node, Cloudflare Workers, Bun, Deno, AWS Lambda |
-| Framework (large, structured) | **NestJS** | modules and DI, Angular-like; good for teams |
+| Framework (large, structured) | **NestJS** | modules and dependency injection; good for teams |
 | Framework (classic) | Fastify | fast, plugin-based; prefer over Express for new projects |
 | Validation | Zod | share schemas with the frontend |
 | Database | Drizzle ORM (SQL-like, light) or Prisma (schema-first) | both support Postgres, MySQL, SQLite |
@@ -41,7 +41,7 @@ For full-stack TypeScript, use a monorepo: `apps/web`, `apps/api`, `packages/sha
 ## Local setup
 
 ```powershell
-winget install Schniz.fnm            # or use mise; then: fnm install --lts
+winget install Schniz.fnm            # then: fnm install --lts
 corepack enable                      # provides pnpm
 pnpm create hono@latest my-api       # or: pnpm dlx @nestjs/cli new my-api
 docker compose up -d

@@ -12,7 +12,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]*$')] [string] $Name,
-    [Parameter(Mandatory)] [ValidateSet('dotnet', 'node', 'python', 'go', 'java', 'flutter', 'none')] [string] $Stack,
+    [Parameter(Mandatory)] [ValidateSet('dotnet', 'node', 'python', 'flutter', 'none')] [string] $Stack,
     [string] $Path = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),
     [string] $Description = 'TODO: one-line description.',
     [string] $StackLabel = $Stack

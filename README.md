@@ -19,7 +19,7 @@ the [decision guide](docs/decision-guide.md) picks the stack per project.
    .\scripts\new-project.ps1 -Name my-app -Stack node -Description "What it does"
    ```
 
-   `-Stack` is one of `dotnet`, `node`, `python`, `go`, `java`, `flutter` or
+   `-Stack` is one of `dotnet`, `node`, `python`, `flutter` or
    `none`, and picks the CI workflow. `node` covers all JavaScript frontends.
    The project is created next to this repo unless you pass `-Path`.
 

@@ -1,74 +1,58 @@
 # Decision guide: when to use which
 
 Start from the project's shape (see [start-here](start-here.md)), pick a
-recommended combination, then read each part's playbook. Every combination
-below has a free path to real users; specific limits are in the
-[free-tier catalogue](free-tier-catalogue.md).
+combination, then read each part's playbook. Every combination has a free path
+to real users; limits are in the [free-tier catalogue](free-tier-catalogue.md).
 
-## Recommended combinations by project shape
+## By project shape
 
-| Project shape | Default combination | Free path to users | Alternatives |
-|---|---|---|---|
-| **Portfolio, blog, docs, marketing site** | [Astro](stacks/frontend/astro.md), content in Markdown | Cloudflare Pages, Netlify or GitHub Pages | Next.js (static export) |
-| **Public web app needing SEO** (listings, reviews, marketplace) | [Next.js](stacks/frontend/nextjs.md) and [Supabase](stacks/baas/supabase.md) | Cloudflare for the app, Supabase free for data and auth (Pro once customers depend on it) | Nuxt or SvelteKit; a separate API when logic grows |
-| **Web app, quick MVP, realtime** | [React + Vite](stacks/frontend/react-vite.md) or Next.js with [Supabase](stacks/baas/supabase.md) or [Firebase](stacks/baas/firebase.md) | Firebase Hosting or Cloudflare Pages, and the BaaS free tier (Firebase needs Blaze for functions or file uploads) | [PocketBase](stacks/baas/pocketbase-appwrite.md) on a free VM |
-| **Business app with complex rules** (bookings, payments, workflows) | [.NET API](stacks/backend/dotnet.md), [React + Vite](stacks/frontend/react-vite.md), [Postgres](stacks/databases.md) | API on Azure App Service F1 / Container Apps / Cloud Run, Postgres on Neon or Supabase, web on Cloudflare Pages | [Spring Boot](stacks/backend/java-spring.md) or [NestJS](stacks/backend/node-typescript.md) |
-| **Large enterprise frontend, big team** | [Angular](stacks/frontend/angular.md) and .NET or Spring | as above | React with strict conventions |
-| **API only / integrations / webhooks** | [Node + Hono](stacks/backend/node-typescript.md) or [.NET minimal API](stacks/backend/dotnet.md) | Cloudflare Workers (Hono) or Cloud Run | [Go](stacks/backend/go.md) for very small, fast services |
-| **Data, ML, scraping, automation** | [Python + FastAPI](stacks/backend/python.md) | Cloud Run, or GitHub Actions on a schedule for batch jobs | Django when you also want an admin UI |
-| **Mobile app (iOS and Android)** | [Flutter](stacks/mobile-desktop/flutter.md) with Supabase or Firebase | Android: Play Store (one-off fee). iOS needs the paid Apple program; test with TestFlight | [React Native + Expo](stacks/mobile-desktop/react-native-expo.md) if the team is React-heavy |
-| **Offline-first app** | Flutter with SQLite (Drift), syncing to Supabase | as above | React Native with SQLite |
-| **Desktop app** | Flutter (Windows/macOS/Linux) or [Tauri](stacks/mobile-desktop/desktop.md) for web-UI apps | GitHub Releases, Microsoft Store | .NET MAUI / WPF when Windows-only and C# |
-| **Internal tool / admin panel** | Supabase or PocketBase with React + Vite | free tiers | Django admin |
-
-## Backend: which language
-
-| Choose | When | Avoid when |
+| Project | Default combination | Free path to users |
 |---|---|---|
-| **No custom backend (BaaS)**: [Supabase](stacks/baas/supabase.md), [Firebase](stacks/baas/firebase.md), [PocketBase/Appwrite](stacks/baas/pocketbase-appwrite.md) | CRUD, auth, files, realtime; MVPs; solo projects | Heavy business rules, complex transactions, need for full control. Start here and add an API later if needed |
-| **[C# / .NET](stacks/backend/dotnet.md)** | Business logic, long-lived commercial systems, strong typing, enterprise or Microsoft/Azure shops | Tiny scripts or serverless edge functions |
-| **[TypeScript / Node](stacks/backend/node-typescript.md)** | One language with the frontend, edge/serverless, small to medium APIs | CPU-heavy work |
-| **[Python](stacks/backend/python.md)** | Data, ML/AI, scraping, automation, quick APIs | High-throughput APIs where typing and performance matter most |
-| **[Go](stacks/backend/go.md)** | Small fast services, CLIs, infrastructure tools, cheap hosting (tiny memory use) | Rich domain models and complex business logic |
-| **[Java / Kotlin + Spring Boot](stacks/backend/java-spring.md)** | Enterprise clients on the JVM, banking and similar | Small solo projects (heavier than needed) |
+| **Portfolio, blog, docs** | [Astro](stacks/frontend/astro.md) | Cloudflare Pages |
+| **Public web app needing SEO** (listings, reviews) | [Next.js](stacks/frontend/nextjs.md) + [Supabase](stacks/baas/supabase.md) | Cloudflare for the app, Supabase free (Pro once customers depend on it) |
+| **Quick MVP, internal tool, realtime** | [React + Vite](stacks/frontend/react-vite.md) + [Supabase](stacks/baas/supabase.md) or [Firebase](stacks/baas/firebase.md) | Cloudflare Pages or Firebase Hosting |
+| **Business app with complex rules** | [.NET API](stacks/backend/dotnet.md) + [React + Vite](stacks/frontend/react-vite.md) + [PostgreSQL or SQL Server](stacks/databases.md) | API on Cloud Run / Azure Container Apps, Postgres on Neon or Supabase (or the Azure SQL free offer), web on Cloudflare Pages |
+| **API only, webhooks, integrations** | [Node + Hono](stacks/backend/node-typescript.md) or [.NET minimal API](stacks/backend/dotnet.md) | Cloudflare Workers or Cloud Run |
+| **Data, AI, scraping, automation** | [Python + FastAPI](stacks/backend/python.md) | Cloud Run, or scheduled GitHub Actions |
+| **Mobile or offline-first app** | [Flutter](stacks/mobile-desktop/flutter.md) + Supabase or Firebase (SQLite on device) | Android direct or Play Store; iOS needs the paid Apple program |
 
-## Frontend: which framework
+## Backend
 
 | Choose | When |
 |---|---|
-| **[Astro](stacks/frontend/astro.md)** | Content-first sites: portfolio, blog, docs. Ships almost no JavaScript; add React islands where interactive |
-| **[Next.js](stacks/frontend/nextjs.md)** | React apps that need SEO or server rendering; full-stack in one repo |
-| **[React + Vite](stacks/frontend/react-vite.md)** | SPA behind a login, dashboards, frontends for a separate API |
-| **[Angular](stacks/frontend/angular.md)** | Large enterprise apps, big teams, wanting one opinionated framework |
-| **[Vue / Nuxt, SvelteKit](stacks/frontend/vue-svelte.md)** | Simpler mental model than React; Nuxt/SvelteKit for SEO. Smaller job market than React |
-| **Blazor** (see [.NET](stacks/backend/dotnet.md)) | Internal tools where the whole team writes C# |
+| **No custom backend** ([Supabase](stacks/baas/supabase.md) / [Firebase](stacks/baas/firebase.md)) | CRUD, auth, files, realtime, MVPs. Add an API later only when logic outgrows it |
+| **[C# / .NET](stacks/backend/dotnet.md)** | Business rules, long-lived or commercial systems, Microsoft/Azure shops |
+| **[TypeScript / Node](stacks/backend/node-typescript.md)** | Same language as the frontend, small APIs, edge/serverless |
+| **[Python](stacks/backend/python.md)** | Data, ML/AI, scraping, automation |
 
-## Database: which one
+## Frontend
 
-See [databases.md](stacks/databases.md). Short version:
-
-| Need | Choose |
+| Choose | When |
 |---|---|
-| Default for anything relational | **PostgreSQL** (local Docker; Supabase or Neon free when hosted) |
-| On-device, offline, single user, or tiny site | **SQLite** (Turso or Cloudflare D1 when hosted) |
-| Document data with realtime sync to clients | **Firestore** (Firebase) |
-| Client or company already standardised on it | SQL Server, MySQL, MongoDB |
-| Cache, rate limits, queues | Redis-compatible (Upstash free, Valkey self-hosted) |
+| **[Astro](stacks/frontend/astro.md)** | Content sites; almost no JavaScript shipped |
+| **[Next.js](stacks/frontend/nextjs.md)** | React apps needing SEO or server rendering |
+| **[React + Vite](stacks/frontend/react-vite.md)** | Apps behind a login; frontends for a separate API |
+| **[Flutter](stacks/mobile-desktop/flutter.md)** | Mobile and desktop from one codebase |
 
-## Hosting: which kind
+## Database
 
-| Kind | Examples | Use for |
-|---|---|---|
-| Static / edge | Cloudflare Pages, Netlify, GitHub Pages, Firebase Hosting | Astro sites, SPAs, static exports |
-| Framework platform | Vercel, Netlify, Cloudflare | Next.js, Nuxt, SvelteKit. Note Vercel Hobby is non-commercial |
-| Containers (scale to zero) | Google Cloud Run, Azure Container Apps | Any backend in a Docker image; free monthly allowance |
-| Platform as a service | Azure App Service, Render, Koyeb | Long-running APIs; free tiers usually sleep |
-| Virtual machine | Oracle Cloud Always Free, any VPS | Self-hosting PocketBase, databases, several services with Docker Compose |
-| BaaS | Supabase, Firebase, Appwrite | Data, auth, files, functions without running servers |
+**Relational SQL is the default.** See [databases](stacks/databases.md).
 
-## Practice vs commercial: what changes
+| Choose | When |
+|---|---|
+| **PostgreSQL** | Default for everything relational: free everywhere (Docker, Supabase, Neon) and enterprise-grade |
+| **SQL Server** | Traditional Microsoft/.NET environments, or a client already on it (Azure SQL free offer, Express locally) |
+| **SQLite** | On-device and offline apps, tiny single-server sites |
+| **Firestore** | Only with Firebase, for document data synced to clients |
 
-The stack does not need to change between practice and commercial; **the
-hosting tier and rigour level do**. Choose providers whose free tier allows
-commercial use and has a paid tier to grow into, so going live is an upgrade,
-not a migration. Details per area are in [standards/deployment.md](standards/deployment.md).
+## Not covered here (use only with a reason)
+
+Go, Java/Spring, Angular, Vue/Nuxt, SvelteKit, React Native, Tauri/Electron,
+PocketBase, MongoDB. Valid choices: if a project needs one, write an ADR and
+add a playbook following [the stack index](stacks/README.md).
+
+## Practice vs commercial
+
+The stack stays the same; **the hosting tier and rigour level change**
+(see [deployment](standards/deployment.md)). Pick providers whose free tier
+allows commercial use and has a paid tier to grow into.

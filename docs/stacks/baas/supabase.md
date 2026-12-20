@@ -8,7 +8,7 @@ cloud plans.
 
 - Default backend for MVPs, solo projects and most CRUD-style apps.
 - When you want real **Postgres** (SQL, joins, constraints, PostGIS for maps, full-text search).
-- Works with any frontend: Next.js, React, Flutter, React Native, Astro.
+- Works with any frontend: Next.js, React, Flutter, Astro.
 - Add a separate API (.NET, Node) later for complex logic; it can share the same Postgres.
 
 ## Core pieces
