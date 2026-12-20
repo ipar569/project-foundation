@@ -1,0 +1,35 @@
+# Keep the github-actions entry. Uncomment the ecosystem(s) this project uses.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+
+  # - package-ecosystem: npm        # also covers pnpm and yarn
+  #   directory: /
+  #   schedule: { interval: weekly }
+  #   groups: { minor-and-patch: { update-types: [minor, patch] } }
+
+  # - package-ecosystem: nuget
+  #   directory: /
+  #   schedule: { interval: weekly }
+
+  # - package-ecosystem: uv         # or pip
+  #   directory: /
+  #   schedule: { interval: weekly }
+
+  # - package-ecosystem: gomod
+  #   directory: /
+  #   schedule: { interval: weekly }
+
+  # - package-ecosystem: gradle     # or maven
+  #   directory: /
+  #   schedule: { interval: weekly }
+
+  # - package-ecosystem: pub        # Flutter / Dart
+  #   directory: /
+  #   schedule: { interval: weekly }
+
+  # - package-ecosystem: docker
+  #   directory: /
+  #   schedule: { interval: monthly }
