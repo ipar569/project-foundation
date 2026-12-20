@@ -3,6 +3,7 @@
 ## Git
 
 - `main` is protected and always deployable. Work on short-lived branches: `feat/42-short-name`, `fix/...`, `chore/...`.
+  Full rules, releases and hotfixes: [branching strategy](branching.md).
 - [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`; `!` for breaking). Squash-merge PRs.
 - Pin tool versions in the repo (`global.json`, `.nvmrc`, `.python-version`, `.flutter-version`) and commit lockfiles.
 
