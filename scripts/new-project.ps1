@@ -193,4 +193,4 @@ if ($added)   { Write-Host "  Added:   $($added -join ', ')" }
 if ($merged)  { Write-Host "  Merged:  $($merged -join ', ')" }
 if ($skipped) { Write-Host "  Kept existing: $($skipped -join ', ')" }
 foreach ($w in $warnings) { Write-Host "  WARNING: $w" -ForegroundColor Yellow }
-Write-Host 'Next: fill in AGENTS.md commands and docs/adr/0001-stack.md, add the package scripts the CI expects (see the stack playbook), commit, push, protect main.'
+Write-Host 'Next: fill in AGENTS.md commands and docs/adr/0001-stack.md, add the package scripts the CI expects (see the stack playbook), commit, push, then protect main with templates\github\ruleset-main.json (docs/standards/branching.md).'

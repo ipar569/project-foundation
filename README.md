@@ -44,12 +44,13 @@ changed since: `git -C D:\Projects\project-foundation diff <that-sha>..main -- t
 |---|---|
 | [docs/start-here.md](docs/start-here.md) | Kickoff checklist: classify the project before choosing tools |
 | [docs/decision-guide.md](docs/decision-guide.md) | When to use which backend, frontend, mobile, database and hosting |
-| [docs/standards/](docs/standards/) | Rules that apply to every stack: git and code review, testing, work tracking, deployment, security |
+| [docs/standards/](docs/standards/) | Rules that apply to every stack: branching, git and code review, testing, work tracking, deployment, security |
 | [docs/stacks/](docs/stacks/) | One playbook per stack: when to use it, local setup, testing, free and paid deployment |
 | [docs/free-tier-catalogue.md](docs/free-tier-catalogue.md) | Free hosting, databases, auth and app-store costs, with their catches |
 | [docs/adr/](docs/adr/) | Decisions about this foundation itself |
 | [templates/common/](templates/common/) | Files copied into every new repo |
 | [templates/ci/](templates/ci/) | CI workflow per stack |
+| [templates/github/](templates/github/) | GitHub ruleset protecting `main` (see [branching](docs/standards/branching.md#protecting-main)) |
 | [scripts/new-project.ps1](scripts/new-project.ps1) | Creates a new repo from `templates/common` |
 
 ## Keeping it current

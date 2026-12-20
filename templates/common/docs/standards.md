@@ -5,7 +5,10 @@ The rules that matter day to day, copied from project-foundation
 
 ## Git and review
 
-1. `main` is protected and always deployable; work on short branches (`feat/42-name`).
+1. `main` is protected and always deployable; one short branch per issue (`<type>/<issue>-<name>`, merged
+   within ~2 days, updated from `main` daily). No `develop` or environment branches; unfinished work
+   goes behind a feature flag. Store apps cut `release/X.Y` branches; fixes land on `main` first, then
+   are cherry-picked.
 2. Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`); squash-merge PRs.
 3. Every change goes through a PR under ~400 lines, linked to its issue, with how it was tested.
 4. CI (build, lint, tests) must pass before merge; run `/code-review` before asking for human review.
