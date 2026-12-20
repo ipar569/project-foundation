@@ -1,3 +1,17 @@
 * text=auto eol=lf
-*.{cmd,bat,ps1} text eol=crlf
-*.{png,jpg,jpeg,gif,webp,ico,pdf,zip,jar,ttf,woff,woff2} binary
+# Git attribute patterns do not support {a,b} braces: one pattern per line.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.jar binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

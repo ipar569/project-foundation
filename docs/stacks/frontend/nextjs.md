@@ -33,9 +33,13 @@ tests/e2e/             # Playwright
 ## Local setup
 
 ```powershell
-pnpm create next-app@latest my-app --ts --tailwind --eslint --app --src-dir
-cd my-app; pnpm dlx shadcn@latest init
-supabase init; supabase start      # if using Supabase (needs Docker)
+pnpm create next-app@latest my-app --ts --tailwind --eslint --app --src-dir --yes
+cd my-app
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack node -StackLabel "Next.js"   # adds CI, AGENTS.md, ADR; merges into the generated AGENTS.md
+pnpm add -D vitest @testing-library/react jsdom @playwright/test
+npm pkg set scripts.typecheck="tsc --noEmit" scripts.test="vitest run --passWithNoTests" scripts.test:e2e="playwright test"
+pnpm dlx shadcn@latest init
+pnpm add -D supabase; pnpm supabase init; pnpm supabase start   # if using Supabase (needs Docker)
 pnpm dev
 ```
 
@@ -51,7 +55,7 @@ pnpm dev
 
 | | Free | Paid / commercial |
 |---|---|---|
-| **Cloudflare** (via the OpenNext Cloudflare adapter) | Workers free plan; free tier allows commercial use | Workers Paid |
+| **Cloudflare** (via the OpenNext Cloudflare adapter) | Workers free plan; allows commercial use, but the **3 MiB compressed Worker limit** is exceeded by many real apps | Workers Paid (10 MiB) |
 | **Netlify** | credit-based free plan; pauses when credits run out | Netlify Pro |
 | **Vercel** | Hobby: **personal, non-commercial only** | Vercel Pro (needed for anything commercial) |
 | Container | Cloud Run or Azure Container Apps free allowance (`output: "standalone"`) | same, paid |

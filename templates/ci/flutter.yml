@@ -9,10 +9,10 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: pubspec.yaml   # needs an exact "flutter:" version under environment
+          flutter-version-file: pubspec.yaml   # exact "flutter:" under environment; new-project.ps1 adds it
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test

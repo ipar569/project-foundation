@@ -13,20 +13,30 @@ the [decision guide](docs/decision-guide.md) picks the stack per project.
 
 1. Read [docs/start-here.md](docs/start-here.md) and answer its kickoff questions.
 2. Pick a stack with [docs/decision-guide.md](docs/decision-guide.md).
-3. Create the repo with the common files:
+3. Generate the app with the official generator from its
+   [stack playbook](docs/stacks/) (generators refuse non-empty folders, so this comes first).
+4. Add the foundation files to that folder:
 
    ```powershell
-   .\scripts\new-project.ps1 -Name my-app -Stack node -Description "What it does"
+   D:\Projects\project-foundation\scripts\new-project.ps1 -Path D:\Projects\my-app -Stack node -StackLabel "Next.js + Supabase" -Description "What it does"
    ```
 
-   `-Stack` is one of `dotnet`, `node`, `python`, `flutter` or
-   `none`, and picks the CI workflow. `node` covers all JavaScript frontends.
-   The project is created next to this repo unless you pass `-Path`.
+   - `-Stack` (`dotnet`, `node`, `python`, `flutter`, `none`) picks the CI workflow
+     and Dependabot ecosystem. `node` covers all JavaScript frontends.
+   - `-StackLabel` is the readable name written into `AGENTS.md` and ADR 0001.
+   - Existing files are never overwritten: `AGENTS.md` and `.gitignore` get the
+     foundation's rules appended, `CLAUDE.md` gets an `@AGENTS.md` import.
+   - It also creates the version files CI needs (`.nvmrc` and `packageManager`,
+     `global.json`, the Flutter version in `pubspec.yaml`) and records the
+     foundation commit in `AGENTS.md`.
+   - `-Stack none` creates the folder if it doesn't exist (docs-only repos).
+5. Follow the playbook's remaining setup, testing and deploy sections, then
+   record the project's choices as ADRs in its `docs/adr/`.
 
-4. Scaffold the app itself with the official generator named in its
-   [stack playbook](docs/stacks/), then follow that playbook's local setup,
-   testing and deploy sections.
-5. Record the project's own choices as ADRs in its `docs/adr/`.
+## Updating an older project
+
+`AGENTS.md` records the foundation commit a project started from. To see what
+changed since: `git -C D:\Projects\project-foundation diff <that-sha>..main -- templates/`.
 
 ## What is where
 

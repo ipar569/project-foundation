@@ -9,31 +9,39 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4          # reads "packageManager" from package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6          # uses "packageManager" from package.json (new-project.ps1 adds it)
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: .nvmrc         # new-project.ps1 creates it
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm build
+      # --if-present: generators don't create every script. Add them as the playbook says.
+      - run: pnpm run --if-present lint
+      - run: pnpm run --if-present typecheck
+      - run: pnpm run --if-present test
+      - run: pnpm run --if-present build
   e2e:
+    # Runs only when the project has a Playwright config (web frontends).
     needs: build-test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        if: hashFiles('playwright.config.*') != ''
+      - uses: actions/setup-node@v7
+        if: hashFiles('playwright.config.*') != ''
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - if: hashFiles('playwright.config.*') != ''
+        run: pnpm install --frozen-lockfile
+      - if: hashFiles('playwright.config.*') != ''
+        run: pnpm exec playwright install --with-deps chromium
+      # playwright.config must define webServer (e.g. "pnpm build && pnpm start") so tests have an app to hit.
+      - if: hashFiles('playwright.config.*') != ''
+        run: pnpm run test:e2e
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report

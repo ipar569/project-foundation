@@ -57,7 +57,8 @@ not by technical layer. Add more projects only when a boundary is real.
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Start at minimum so generated templates build; raise to latest-recommended once clean. -->
+    <AnalysisLevel>latest-minimum</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 </Project>
@@ -67,12 +68,20 @@ not by technical layer. Add more projects only when a boundary is real.
 
 ```powershell
 winget install Microsoft.DotNet.SDK.10
+dotnet new install xunit.v3.templates
+mkdir MyApp; cd MyApp
 dotnet new sln -n MyApp
 dotnet new webapi -n MyApp.Api -o src/MyApp.Api
-dotnet new xunit3 -n MyApp.UnitTests -o tests/MyApp.UnitTests   # install xUnit v3 templates first: dotnet new install xunit.v3.templates
+dotnet new xunit3 -n MyApp.UnitTests -o tests/MyApp.UnitTests
+dotnet sln add (Get-ChildItem -Recurse -Filter *.csproj).FullName   # CI builds the root solution
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack dotnet -StackLabel ".NET API"   # adds CI, AGENTS.md, ADR; also writes global.json
 docker compose up -d                                             # Postgres
 dotnet user-secrets init --project src/MyApp.Api                 # local connection strings
-dotnet ef migrations add Initial --project src/MyApp.Api         # needs: dotnet tool install -g dotnet-ef
+# EF Core: add the packages and a DbContext before the first migration
+dotnet add src/MyApp.Api package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet add src/MyApp.Api package Microsoft.EntityFrameworkCore.Design
+dotnet tool install -g dotnet-ef
+dotnet ef migrations add Initial --project src/MyApp.Api        # after creating AppDbContext
 dotnet watch --project src/MyApp.Api
 ```
 
@@ -98,7 +107,7 @@ Or start from Aspire (`dotnet new aspire-starter`) when there are several servic
 | | Free | Paid / commercial |
 |---|---|---|
 | Container | Google Cloud Run or Azure Container Apps free monthly allowance; Koyeb/Render free (sleeps) | Cloud Run, Azure Container Apps, AWS ECS/App Runner |
-| PaaS | Azure App Service F1 (limited CPU minutes, no custom-domain TLS) | Azure App Service B1 and up |
+| PaaS | Azure App Service F1 (limited CPU minutes, no custom domains) | Azure App Service B1 and up |
 | VM | Oracle Cloud Always Free with Docker Compose | any VPS |
 | Database | Neon or Supabase Postgres; Azure SQL free offer if SQL Server | Azure Database for PostgreSQL, AWS RDS |
 

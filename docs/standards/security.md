@@ -5,9 +5,9 @@
 - Never commit secrets. `.env` is gitignored; gitleaks runs in CI.
 - Hosted secrets live in the platform's secret store; CI deploys with OIDC where supported.
 - A leaked secret is rotated immediately; deleting the commit is not enough.
-- Browser/app keys (Supabase anon key, Firebase config) are public by design:
+- Browser/app keys (Supabase publishable key, formerly "anon"; Firebase config) are public by design:
   security comes from **Row Level Security** or **Security Rules**, enabled on
-  every table or collection before launch. Service-role/admin keys stay server-side.
+  every table or collection before launch. Supabase secret keys (formerly "service_role") and admin keys stay server-side.
 
 ## Application
 

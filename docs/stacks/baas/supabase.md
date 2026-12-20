@@ -26,12 +26,12 @@ cloud plans.
 ## Local setup
 
 ```powershell
-scoop install supabase          # or: pnpm add -D supabase (then pnpm supabase ...)
-supabase init
-supabase start                  # local Postgres, Auth, Storage, Studio in Docker
-supabase migration new create_restaurants
-supabase db reset               # rebuild local DB from migrations + seed.sql
-supabase gen types typescript --local > src/lib/database.types.ts
+pnpm add -D supabase            # per project, pinned version; run as "pnpm supabase ..."
+pnpm supabase init
+pnpm supabase start             # local Postgres, Auth, Storage, Studio in Docker
+pnpm supabase migration new create_restaurants
+pnpm supabase db reset          # rebuild local DB from migrations + seed.sql
+pnpm supabase gen types typescript --local | Out-File -Encoding utf8 src/lib/database.types.ts   # ">" writes UTF-16 in Windows PowerShell
 ```
 
 `supabase start` prints local URLs and keys; put them in `.env.local`.
@@ -62,5 +62,5 @@ supabase gen types typescript --local > src/lib/database.types.ts
 ## Watch out for
 
 - RLS off = public table. Check in Studio's security advisor before launch.
-- The service-role key bypasses RLS: server-side only.
+- The secret key (`sb_secret_...`, formerly "service_role") bypasses RLS: server-side only. Browsers get the publishable key (`sb_publishable_...`, formerly "anon").
 - Use the connection pooler (Supavisor) for serverless backends.

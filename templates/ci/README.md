@@ -1,14 +1,17 @@
 # CI templates
 
-`new-project.ps1 -Stack <name>` copies the matching file to `.github/workflows/ci.yml`.
-Each runs format/lint, build and tests on every PR and push to `main`.
+`new-project.ps1 -Stack <name>` copies the matching file to `.github/workflows/ci.yml`
+and creates the version files it relies on (`.nvmrc` and `packageManager`,
+`global.json`, the `flutter:` version in `pubspec.yaml`, a Python smoke test).
 
-Before relying on them in a commercial repo, pin each action to a full commit SHA
-(Dependabot's `github-actions` entry keeps pinned SHAs updated).
+| File | Stack | Also needs (from the playbook) |
+|---|---|---|
+| dotnet.yml | .NET | a root solution with all projects added |
+| node.yml | Node/TypeScript backends and JS frontends (Next.js, Vite, Astro) | `lint`, `typecheck`, `test`, `build` scripts; `test:e2e` + `playwright.config` with `webServer` for web apps |
+| python.yml | Python with uv | `pytest-cov`, `ruff`, `mypy` dev dependencies |
+| flutter.yml | Flutter | nothing extra |
 
-| File | Stack |
-|---|---|
-| dotnet.yml | .NET |
-| node.yml | Node/TypeScript backends and all JS frontends (Next.js, Vite, Astro) |
-| python.yml | Python with uv |
-| flutter.yml | Flutter |
+Missing package scripts are skipped (`--if-present`), so a fresh app is green;
+add them as the app grows. Action versions were current on 2026-12-20; for
+commercial repos, pin each action to a full commit SHA (Dependabot keeps pinned
+SHAs updated).

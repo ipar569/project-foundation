@@ -26,7 +26,7 @@ Releases: semantic versions and changelog via **release-please**; a `v1.2.3` tag
 
 | App type | Free | Paid / commercial |
 |---|---|---|
-| Static site / SPA | Cloudflare Pages, Firebase Hosting (GitHub Pages for non-commercial) | same, custom domain |
+| Static site / SPA | Cloudflare Workers (static assets), Firebase Hosting (GitHub Pages for non-commercial) | same, custom domain |
 | Server-rendered web | Cloudflare Workers (Vercel Hobby only if non-commercial) | Vercel Pro, Netlify Pro, Cloud Run |
 | API container | Cloud Run or Azure Container Apps free allowance | same, paid; Azure App Service |
 | Android | APK via GitHub Releases; Play Store (one-time fee) | Play Store staged rollouts |

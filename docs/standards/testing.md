@@ -14,7 +14,8 @@ journeys that make money or lose data.
 ## Rules
 
 - New logic gets tests; a bug fix gets a test that fails without the fix.
-- Integration tests use the **same database engine as production**, never in-memory fakes.
+- Backend integration tests use the **same database engine as production**, never in-memory fakes.
+  Frontend tests mock the API with MSW; real-backend coverage comes from E2E.
 - BaaS projects test against `supabase start` or the Firebase Emulator Suite, never production.
 - Tests create their own data; no real customer data in fixtures.
 - Flaky tests are bugs: fix or quarantine within a week.

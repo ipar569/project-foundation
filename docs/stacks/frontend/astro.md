@@ -35,6 +35,9 @@ public/             # static files
 ```powershell
 pnpm create astro@latest my-site
 cd my-site; pnpm astro add tailwind   # and react/mdx/sitemap as needed
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack node -StackLabel "Astro"   # adds CI, AGENTS.md, ADR; merges into the generated AGENTS.md
+pnpm add -D @astrojs/check typescript @playwright/test
+npm pkg set scripts.typecheck="astro check" scripts.test:e2e="playwright test"
 pnpm dev
 ```
 
@@ -51,7 +54,7 @@ pnpm dev
 
 | | Free | Paid / commercial |
 |---|---|---|
-| Static (default) | **Cloudflare Pages**, Netlify, GitHub Pages (not for commercial/e-commerce sites), Firebase Hosting | same with custom domain |
+| Static (default) | **Cloudflare Workers** (static assets), Netlify, GitHub Pages (not for commercial/e-commerce sites), Firebase Hosting | same with custom domain |
 | With server routes | Cloudflare (`@astrojs/cloudflare`), Netlify adapter | paid tiers |
 
 A personal portfolio is a good fit for any of the free static hosts. Add a

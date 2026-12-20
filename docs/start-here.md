@@ -11,7 +11,7 @@ Answer these before choosing any tool. The answers drive every choice in the
 | **Shape** | Content site / Web app / API only / Mobile app / Desktop app / Data or automation | Decides frontend and hosting |
 | **Users** | Just me / Small group / Public | Decides auth, scaling and monitoring |
 | **Data** | None / Simple CRUD / Relational and reporting / Offline-first / Realtime | Decides database and whether a BaaS fits |
-| **SEO** | Needed / Not needed | Server rendering (Next.js, Astro, Nuxt, SvelteKit) or a plain SPA |
+| **SEO** | Needed / Not needed | Server rendering or static output (Next.js, Astro) or a plain SPA |
 | **Team** | Solo / Team | Code review and tracking rules |
 | **Lifetime** | Throwaway / Months / Years | How much structure is worth it |
 
@@ -33,8 +33,8 @@ Answer these before choosing any tool. The answers drive every choice in the
 - [ ] Classified the project (section 1) and chose a rigour level (section 2).
 - [ ] Chose a stack with the [decision guide](decision-guide.md) and read its playbook in [stacks/](stacks/).
 - [ ] Checked the free tiers you plan to use in the [catalogue](free-tier-catalogue.md), including whether they allow commercial use.
-- [ ] Created the repo with `scripts/new-project.ps1` (common files, CI, templates).
 - [ ] Scaffolded the app with the official generator from the playbook.
+- [ ] Ran `scripts/new-project.ps1` on that folder (common files, CI, templates).
 - [ ] Filled in the project's `AGENTS.md` (commands, structure, rules).
 - [ ] Wrote ADR 0001 in the project recording the stack choice and why.
 - [ ] CI is green on the first PR.

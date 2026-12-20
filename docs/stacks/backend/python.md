@@ -41,8 +41,9 @@ compose.yaml
 ```powershell
 winget install astral-sh.uv
 uv init myapp --package; cd myapp
-uv add fastapi uvicorn[standard] sqlalchemy psycopg[binary] alembic pydantic-settings
-uv add --dev pytest httpx ruff mypy testcontainers[postgres]
+uv add "fastapi[standard]" sqlalchemy "psycopg[binary]" alembic pydantic-settings
+uv add --dev pytest pytest-cov httpx ruff mypy "testcontainers[postgres]"
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack python -StackLabel "Python + FastAPI"   # adds CI, AGENTS.md, ADR; also adds tests/test_smoke.py
 docker compose up -d
 uv run alembic upgrade head
 uv run fastapi dev src/myapp/main.py

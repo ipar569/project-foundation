@@ -8,10 +8,10 @@ to real users; limits are in the [free-tier catalogue](free-tier-catalogue.md).
 
 | Project | Default combination | Free path to users |
 |---|---|---|
-| **Portfolio, blog, docs** | [Astro](stacks/frontend/astro.md) | Cloudflare Pages |
-| **Public web app needing SEO** (listings, reviews) | [Next.js](stacks/frontend/nextjs.md) + [Supabase](stacks/baas/supabase.md) | Cloudflare for the app, Supabase free (Pro once customers depend on it) |
-| **Quick MVP, internal tool, realtime** | [React + Vite](stacks/frontend/react-vite.md) + [Supabase](stacks/baas/supabase.md) or [Firebase](stacks/baas/firebase.md) | Cloudflare Pages or Firebase Hosting |
-| **Business app with complex rules** | [.NET API](stacks/backend/dotnet.md) + [React + Vite](stacks/frontend/react-vite.md) + [PostgreSQL or SQL Server](stacks/databases.md) | API on Cloud Run / Azure Container Apps, Postgres on Neon or Supabase (or the Azure SQL free offer), web on Cloudflare Pages |
+| **Portfolio, blog, docs** | [Astro](stacks/frontend/astro.md) | Cloudflare Workers (static assets) |
+| **Public web app needing SEO** (listings, reviews) | [Next.js](stacks/frontend/nextjs.md) + [Supabase](stacks/baas/supabase.md) | Cloudflare Workers for the app (or Cloud Run if it exceeds the free 3 MiB Worker size), Supabase free (Pro once customers depend on it) |
+| **Quick MVP, internal tool, realtime** | [React + Vite](stacks/frontend/react-vite.md) + [Supabase](stacks/baas/supabase.md) or [Firebase](stacks/baas/firebase.md) | Cloudflare Workers (static assets) or Firebase Hosting |
+| **Business app with complex rules** | [.NET API](stacks/backend/dotnet.md) + [React + Vite](stacks/frontend/react-vite.md) + [PostgreSQL or SQL Server](stacks/databases.md) | API on Cloud Run / Azure Container Apps, Postgres on Neon or Supabase (or the Azure SQL free offer), web on Cloudflare Workers (static assets) |
 | **API only, webhooks, integrations** | [Node + Hono](stacks/backend/node-typescript.md) or [.NET minimal API](stacks/backend/dotnet.md) | Cloudflare Workers or Cloud Run |
 | **Data, AI, scraping, automation** | [Python + FastAPI](stacks/backend/python.md) | Cloud Run, or scheduled GitHub Actions |
 | **Mobile or offline-first app** | [Flutter](stacks/mobile-desktop/flutter.md) + Supabase or Firebase (SQLite on device) | Android direct or Play Store; iOS needs the paid Apple program |

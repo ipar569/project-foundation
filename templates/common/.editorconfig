@@ -8,11 +8,8 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-[*.{cs,csx,java,kt,py,go}]
+[*.{cs,csx,py}]
 indent_size = 4
-
-[*.go]
-indent_style = tab
 
 [*.md]
 trim_trailing_whitespace = false

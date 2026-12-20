@@ -23,7 +23,7 @@ services:
     image: postgres:17          # match production
     environment: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: app }   # local only
     ports: ["5432:5432"]
-    volumes: [db-data:/var/lib/postgresql/data]
+    volumes: [db-data:/var/lib/postgresql/data]   # postgres 18+: mount at /var/lib/postgresql instead
 volumes:
   db-data:
 ```

@@ -13,7 +13,7 @@ pausing, expiry, card requirements.
 
 | App type | Free stack | Why these |
 |---|---|---|
-| Static site / portfolio | Astro on **Cloudflare Pages** | unlimited static requests, no commercial ban found |
+| Static site / portfolio | Astro on **Cloudflare Workers** (static assets) | unlimited static requests, no commercial ban found |
 | Web app with data | Next.js or SPA on **Cloudflare**, data and auth on **Supabase** | both usable commercially; upgrade Supabase to Pro (no pausing, backups) when customers arrive |
 | Custom API | Container on **Google Cloud Run** or **Azure Container Apps**, Postgres on **Neon** or Supabase | generous monthly allowances that allow commercial use; card needed for the clouds |
 | Edge API | Hono on **Cloudflare Workers** with **D1** | no card; daily caps |
@@ -36,14 +36,14 @@ pausing, expiry, card requirements.
 
 | Service | Free tier | Catches | Commercial? | Source |
 |---|---|---|---|---|
-| **Cloudflare Pages / Workers / R2** | static requests unlimited; Workers 100k requests/day, 10 ms CPU each; R2 10 GB, **zero egress fees** | daily cap on Workers | no ban found | [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) |
+| **Cloudflare Workers (static assets) / R2** | static asset requests free and unlimited; Workers 100k requests/day, 10 ms CPU each; R2 10 GB, **zero egress fees** | daily cap on Workers; **3 MiB compressed Worker size** on free (large Next.js apps exceed it). Pages still works but Cloudflare recommends Workers for new projects | no ban found | [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) |
 | **Vercel Hobby** | generous for personal projects | | **No: personal, non-commercial only** (Pro needed) | [fair use](https://vercel.com/docs/limits/fair-use-guidelines) |
 | **Netlify Free** | 300 credits/month (~20 production deploys or ~15 GB bandwidth); preview deploys free | **site pauses** when credits run out | unconfirmed under the credit plan | [pricing](https://www.netlify.com/pricing/) |
 | **GitHub Pages** | 1 GB site, ~100 GB/month bandwidth | public repos on free plan | **No** for online businesses, e-commerce or SaaS | [limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) |
 | **Firebase Hosting** | 10 GB storage on Spark | | no ban found | [plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) |
 | **Google Cloud Run** | 180k vCPU-s, 360k GiB-s, 2M requests per month (request-based billing) | billing account (card) needed | yes | [pricing](https://cloud.google.com/run/pricing) |
 | **Azure Container Apps** | 180k vCPU-s, 360k GiB-s, 2M requests per month (Consumption plan) | Azure subscription (card) | yes | [pricing](https://azure.microsoft.com/pricing/details/container-apps/) |
-| **Azure App Service F1** | 60 CPU-minutes/day, 1 GB RAM | no TLS on custom domains; not supported for production | not for production | [pricing](https://azure.microsoft.com/pricing/details/app-service/) |
+| **Azure App Service F1** | 60 CPU-minutes/day, 1 GB RAM | no custom domains; not supported for production | not for production | [pricing](https://azure.microsoft.com/pricing/details/app-service/) |
 | **Azure Static Web Apps Free** | 100 GB bandwidth; 10 apps | hard caps; no SLA | "hobby/personal" positioning | [quotas](https://learn.microsoft.com/azure/static-web-apps/quotas) |
 | **Render Free** | 750 instance-hours/month; Postgres 1 GB | **sleeps after 15 min idle**; **free Postgres expires after 30 days** | no ban found | [docs](https://render.com/docs/free) |
 | **Oracle Cloud Always Free** | Arm VMs totalling **2 OCPU / 12 GB RAM**, 2 small AMD VMs, 200 GB block storage, 2 Autonomous DBs | idle VMs reclaimed (all usage under 20% for 7 days); card for sign-up | yes | [resources](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm) |

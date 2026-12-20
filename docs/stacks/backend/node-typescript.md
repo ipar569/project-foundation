@@ -10,11 +10,10 @@
 
 | Need | Choice | Notes |
 |---|---|---|
-| Runtime | Node.js **LTS** (even-numbered), pinned in `.nvmrc` | Bun and Deno are fine for experiments; Node for commercial |
+| Runtime | Node.js **LTS** (26 since Oct 2026; one new major per year from 27), pinned in `.nvmrc` | Bun and Deno are fine for experiments; Node for commercial |
 | Package manager | pnpm | fast, strict, good monorepo support |
 | Framework (small/edge) | **Hono** | runs on Node, Cloudflare Workers, Bun, Deno, AWS Lambda |
 | Framework (large, structured) | **NestJS** | modules and dependency injection; good for teams |
-| Framework (classic) | Fastify | fast, plugin-based; prefer over Express for new projects |
 | Validation | Zod | share schemas with the frontend |
 | Database | Drizzle ORM (SQL-like, light) or Prisma (schema-first) | both support Postgres, MySQL, SQLite |
 | Auth | Better Auth (library), or a provider (Supabase, Clerk, Auth0) | |
@@ -41,10 +40,16 @@ For full-stack TypeScript, use a monorepo: `apps/web`, `apps/api`, `packages/sha
 ## Local setup
 
 ```powershell
-winget install Schniz.fnm            # then: fnm install --lts
-corepack enable                      # provides pnpm
-pnpm create hono@latest my-api       # or: pnpm dlx @nestjs/cli new my-api
+winget install Schniz.fnm
+# add to your PowerShell profile ($PROFILE): fnm env --use-on-cd | Out-String | Invoke-Expression
+fnm install --lts
+npm install -g pnpm@latest           # Corepack no longer ships with Node 25+
+pnpm create hono@latest my-api; cd my-api
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack node -StackLabel "Node + Hono"   # adds CI, AGENTS.md, ADR; run after the generator
+pnpm add -D vitest typescript
+npm pkg set scripts.typecheck="tsc --noEmit" scripts.test="vitest run --passWithNoTests"
 docker compose up -d
+pnpm add drizzle-orm postgres; pnpm add -D drizzle-kit   # then create drizzle.config.ts and src/db/schema.ts
 pnpm drizzle-kit generate; pnpm drizzle-kit migrate
 pnpm dev
 ```

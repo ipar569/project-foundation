@@ -5,8 +5,10 @@
 {{ONE_LINE_DESCRIPTION}}
 
 Stack: {{STACK}} (decision recorded in `docs/adr/0001-stack.md`).
-Standards: follow the project-foundation standards for git, code review,
-testing, security and deployment unless an ADR here says otherwise.
+Standards: follow [docs/standards.md](docs/standards.md) (a digest of the
+project-foundation standards) unless an ADR here says otherwise.
+Foundation: `{{FOUNDATION_REF}}`. To pick up later template changes, diff the
+foundation's `templates/` between that commit and its latest.
 
 ## Commands
 

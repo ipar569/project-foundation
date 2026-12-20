@@ -3,7 +3,7 @@
 ## When to use
 
 - One codebase for Android, iOS, and optionally Windows, macOS, Linux and web.
-- Apps with custom, consistent UI; offline-first apps (see DoUrStuff).
+- Apps with custom, consistent UI; offline-first apps.
 - Avoid for: SEO-dependent web apps (Flutter web is for app-like experiences, not content).
 
 ## Core tools
@@ -35,7 +35,8 @@ integration_test/
 ```powershell
 # install Flutter (or FVM), Android Studio for the Android SDK and emulator
 flutter doctor
-flutter create my_app --org nz.example
+flutter create my_app --org nz.example; cd my_app
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack flutter -StackLabel "Flutter"   # adds CI, AGENTS.md, ADR; pins the Flutter version in pubspec.yaml for CI
 flutter pub get
 flutter run
 ```
@@ -59,5 +60,5 @@ accounts).
 | Android | APK/AAB via GitHub Releases; Firebase App Distribution for testers | Google Play (one-time developer fee) |
 | iOS | none (signing needs the Apple Developer Program) | Apple Developer Program (yearly), TestFlight, App Store |
 | Windows | MSIX via GitHub Releases; Microsoft Store (free for individual developers) | code-signing certificate |
-| Web | Firebase Hosting, Cloudflare Pages | |
+| Web | Firebase Hosting, Cloudflare Workers (static assets) | |
 | CI builds | GitHub Actions (Android, Windows, Linux); Codemagic free macOS minutes for iOS | Codemagic paid, GitHub macOS runners |

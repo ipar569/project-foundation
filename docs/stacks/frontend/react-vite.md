@@ -17,7 +17,7 @@
 | Forms | React Hook Form + Zod |
 | Styling | Tailwind CSS + shadcn/ui |
 | API client | Generated from the backend's OpenAPI: **orval** (generates TanStack Query hooks) or openapi-typescript + openapi-fetch |
-| Lint/format | ESLint + Prettier, or Biome |
+| Lint/format | oxlint (the Vite template default) + Prettier |
 
 ## Project structure
 
@@ -34,9 +34,12 @@ tests/e2e/
 ## Local setup
 
 ```powershell
-pnpm create vite@latest my-app -- --template react-ts
+pnpm create vite my-app --template react-ts
 cd my-app; pnpm install
-pnpm dlx shadcn@latest init
+..\project-foundation\scripts\new-project.ps1 -Path . -Stack node -StackLabel "React + Vite"   # adds CI, AGENTS.md, ADR; run after the generator
+pnpm add -D vitest @testing-library/react jsdom @playwright/test
+npm pkg set scripts.typecheck="tsc -b" scripts.test="vitest run --passWithNoTests" scripts.test:e2e="playwright test"
+# shadcn/ui needs Tailwind and the "@/" path alias first: follow https://ui.shadcn.com/docs/installation/vite
 pnpm dev
 ```
 
@@ -56,11 +59,11 @@ browser sees one origin and you avoid CORS setup locally.
 
 | | Free | Paid / commercial |
 |---|---|---|
-| Static hosting | **Cloudflare Pages** (commercial use allowed), Firebase Hosting, Netlify (credit-based) | same, paid tiers |
+| Static hosting | **Cloudflare Workers** static assets (commercial use allowed), Firebase Hosting, Netlify (credit-based) | same, paid tiers |
 | With a .NET API on Azure | Azure Static Web Apps Free (intended for personal/hobby use) | Static Web Apps Standard |
 
-SPAs need a fallback rule so deep links serve `index.html` (`_redirects` on
-Netlify/Cloudflare, `rewrites` in `firebase.json`).
+SPAs need a fallback rule so deep links serve `index.html` (`not_found_handling = "single-page-application"` in
+`wrangler.jsonc` on Cloudflare, `_redirects` on Netlify, `rewrites` in `firebase.json`).
 
 ## Watch out for
 
